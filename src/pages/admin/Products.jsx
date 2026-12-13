@@ -74,12 +74,12 @@ export default function Products() {
     const confirmDelete = () => {
         if (!productToDelete) return;
 
-        const { id, name } = productToDelete;
+        const { id } = productToDelete;
 
         remove.mutate(id, {
             onSuccess: () => {
                 setProductToDelete(null);
-                toast.success(`${name} deleted`);
+                toast.success(`Product successfully deleted`);
                 if (products.length === 1 && page > 1) setPage((current) => current - 1);
             },
             // close the modal so the error alert on the page is visible

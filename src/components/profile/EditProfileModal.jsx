@@ -9,9 +9,6 @@ import { FormModal } from "../ui/AppModal";
 function validate(v) {
     const errors = {};
     if (v.fullName.length < 2) errors.fullName = "Enter your full name.";
-    if (!/^[a-zA-Z0-9_]{3,30}$/.test(v.username)) {
-        errors.username = "Use 3-30 letters, numbers or underscores.";
-    }
     if (!/^\S+@\S+\.\S+$/.test(v.email)) errors.email = "Enter a valid email address.";
     return errors;
 }

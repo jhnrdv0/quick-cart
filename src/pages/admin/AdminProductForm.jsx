@@ -5,6 +5,7 @@ import { getErrorMessage } from "../../api/client";
 import { useCategories } from "../../queries/categories";
 import { useDeleteProductImage, useProduct, useSaveProduct, useSetDefaultImage } from "../../queries/products";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
+import { toast } from "sonner";
 
 export default function AdminProductForm() {
     const { id } = useParams();
@@ -28,7 +29,15 @@ export default function AdminProductForm() {
     }
 
     const handleSubmit = (values) =>
-        save.mutate({ id, values }, { onSuccess: () => navigate("/admin/products") });
+        save.mutate(
+            { id, values },
+            {
+                onSuccess: () => {
+                    toast.success(isEdit ? "Product updated successfully" : "Product created successfully");
+                    navigate("/admin/products");
+                },
+            },
+        );
 
     const imageError = removeImage.error ?? makeDefault.error;
 
