@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('user can login with valid credentials and can view profile', async ({ page }) => {
-  await page.goto('https://quick-cart.wmsys.online/');
+  await page.goto('http://localhost:5173');
   await page.getByRole('link', { name: 'Log In' }).click();
   await page.getByRole('textbox', { name: 'Username' }).click();
   await page.getByRole('textbox', { name: 'Username' }).fill('qc.test');
@@ -19,7 +19,7 @@ test('user can login with valid credentials and can view profile', async ({ page
 test('invalid credentials shows Invalid username or password', async ({ page, browserName }) => {
   // test only in chromuim firefox and chrome will be skip due to rate limit
   test.skip(browserName !== 'chromium', 'saves login attempts');
-  await page.goto('https://quick-cart.wmsys.online/');
+  await page.goto('http://localhost:5173');
   await page.getByRole('link', { name: 'Log In' }).click();
   await page.getByRole('textbox', { name: 'Username' }).fill('invalid-username');
   await page.getByRole('textbox', { name: 'Username' }).press('Tab');
@@ -33,7 +33,7 @@ test('invalid credentials shows Invalid username or password', async ({ page, br
 test('rate-limit after invalid logins, then login works after 1 minute', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'run once to avoid extra lockouts');
   test.setTimeout(150_000); // the default 30s is too short for the wait
-  await page.goto('https://quick-cart.wmsys.online/');
+  await page.goto('http://localhost:5173');
   await page.getByRole('link', { name: 'Log In' }).click();
 
   const username = page.getByRole('textbox', { name: 'Username' });
@@ -62,4 +62,36 @@ test('rate-limit after invalid logins, then login works after 1 minute', async (
   await loginButton.click();
 
   await expect(page.getByRole('button', { name: 'Open profile menu' })).toBeVisible();
+});
+
+test('admin can login and redirect to the admin dashboard', async ({ page }) => {
+  await page.goto('http://localhost:5173/');
+  await page.getByRole('link', { name: 'Log In' }).click();
+  await page.getByRole('button', { name: 'Admin Demo' }).click();
+  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+  await page.getByRole('link', { name: 'Orders', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Orders' })).toBeVisible();
+  await page.getByRole('link', { name: 'Deals & Promotions' }).click();
+  await expect(page.getByRole('heading', { name: 'Deals & Promotions' })).toBeVisible();
+  await page.getByRole('link', { name: 'Reviews' }).click();
+  await expect(page.getByRole('heading', { name: 'Reviews' })).toBeVisible();
+  await page.getByRole('link', { name: 'Products' }).click();
+  await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
+  await page.getByRole('link', { name: 'Categories' }).click();
+  await expect(page.getByRole('link', { name: 'Inventory' })).toBeVisible();
+  await page.getByRole('link', { name: 'Inventory' }).click();
+  await expect(page.getByRole('heading', { name: 'Inventory' })).toBeVisible();
+  await page.getByRole('link', { name: 'Customers' }).click();
+  await page.getByRole('link', { name: 'Sales Reports' }).click();
+});
+
+test('customer can login and redirect to profile page', async ({ page }) => {
+  await page.goto('http://localhost:5173/');
+  await page.getByRole('link', { name: 'Log In' }).click();
+  await page.getByRole('button', { name: 'Customer Demo' }).click();
+  await page.getByRole('button', { name: 'Open profile menu' }).click();
+  await page.getByRole('link', { name: 'My Profile' }).click();
+  await expect(page.getByRole('heading', { name: 'User Profile' })).toBeVisible();
+  await expect(page.getByText('Account DetailsEdit profileFull NameQuickCart TestUsernameqc.testEmailqctest@')).toBeVisible();
+  await page.getByRole('button', { name: 'Open profile menu' }).click();
 });

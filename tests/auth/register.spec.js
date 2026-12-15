@@ -9,7 +9,7 @@ test('user can register and view profile', async ({ page, browserName }) => {
   const email = `${username}@gmail.com`;
   const mobile = `09${Math.floor(100000000 + Math.random() * 900000000)}`;
 
-  await page.goto('https://quick-cart.wmsys.online/');
+  await page.goto('http://localhost:5173');
   await page.getByRole('link', { name: 'Log In' }).click();
   await page.getByRole('link', { name: 'Register here' }).click();
 

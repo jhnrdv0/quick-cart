@@ -2,19 +2,16 @@ import { test, expect } from '@playwright/test';
 
 test('unauthenticated cant add to cart and order now', async ({ page }) => {
   await page.goto('http://localhost:5173/');
-  await page.getByRole('link', { name: 'Log In' }).click();
-  await page.getByRole('link', { name: 'QuickCart' }).click();
+  await page.getByRole('link', { name: 'Products' }).click();
   await page.getByRole('link', { name: 'Asus ROG Astral GeForce RTX' }).click();
-  await expect(page.getByRole('button', { name: 'Add to cart' })).toBeVisible();
   await page.getByRole('button', { name: 'Add to cart' }).click();
   await expect(page.getByText('Please log in to continue.')).toBeVisible();
-  await page.goto('http://localhost:5173/login');
-  await page.getByRole('main').click();
   await page.getByRole('link', { name: 'QuickCart' }).click();
+  await page.getByRole('link', { name: 'Products' }).click();
   await page.getByRole('link', { name: 'Asus ROG Astral GeForce RTX' }).click();
-  await expect(page.getByRole('button', { name: 'Order now' })).toBeVisible();
   await page.getByRole('button', { name: 'Order now' }).click();
   await expect(page.getByText('Please log in to continue.')).toBeVisible();
+  await page.getByRole('link', { name: 'QuickCart' }).click();
 });
 
 test('authenticated users can add to cart and proceed to order now', async ({ page }) => {
